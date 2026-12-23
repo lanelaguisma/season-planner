@@ -11,7 +11,7 @@ Issues and specs for this repo live as GitHub issues. Use the `gh` CLI for all o
 - **Apply / remove labels**: `gh issue edit <number> --add-label "..."` / `--remove-label "..."`
 - **Close**: `gh issue close <number> --comment "..."`
 
-Issues live on the fork **`lanelaguisma/my-plan-plus`**, not on upstream `logic2design/my-plan-plus` (read-only). Pass `--repo lanelaguisma/my-plan-plus` to every `gh issue` / `gh pr` call, and use `repos/lanelaguisma/my-plan-plus/...` in `gh api` paths, so it doesn't matter which remote `gh` would infer.
+Issues live on the fork **`lanelaguisma/season-planner`**, not on upstream `logic2design/my-plan-plus` (read-only). Pass `--repo lanelaguisma/season-planner` to every `gh issue` / `gh pr` call, and use `repos/lanelaguisma/season-planner/...` in `gh api` paths, so it doesn't matter which remote `gh` would infer.
 
 ## Pull requests as a triage surface
 
