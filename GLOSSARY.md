@@ -1,4 +1,4 @@
-# My Plan+ Community
+# Season Planner Community
 
 A single 12 Week Year accountability club. Members run their own 12-week plans, and meet weekly in small groups that persist across seasons.
 
