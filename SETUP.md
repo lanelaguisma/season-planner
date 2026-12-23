@@ -1,12 +1,12 @@
-# My Plan+ Community — Setup Guide
+# Season Planner Community — Setup Guide
 
-`myPlanPlus-community.html` is the multi-user edition of My Plan+. It adds:
+`myPlanPlus-community.html` is the multi-user edition of Season Planner (originally My Plan+). It adds:
 
 - **Registration & sign-in** — people create an account with name, email and password.
 - **Availability nomination** — each person ticks the weekly **45-minute session** times they can attend (handled correctly across time zones), and can mark one as their **preferred** time (★) — allocation favours preferred times.
 - **Choose or create your own group** — once a cycle is active or open for sign-up, members can join an existing group or create their own (name + weekly session time, typical size 4). Anyone who doesn't choose is covered by random allocation. The NEXT cycle can be **open for sign-up while the current one is still running**, so the following 12-week year gets organised in advance.
 - **Random group allocation** — the admin panel randomly allocates everyone who hasn't picked a group into new groups that share a nominated time (existing groups are kept). Admins can also create groups directly and place or remove anyone (manual placement can exceed the typical size of 4).
-- **Gated planning tools** — once someone is in a group, the full My Plan+ tool unlocks: 12-week focus (goals & tactics), weekly check-ins, reports.
+- **Gated planning tools** — once someone is in a group, the full Season Planner tool unlocks: 12-week focus (goals & tactics), weekly check-ins, reports.
 - **Team accountability scoreboard** — saving a weekly check-in shares it automatically: the **Team** tab shows your group's member-by-week score grid, each member's five check-in answers, a combined team score with trend chart, and a scoreboard of every group's combined weekly scores (the modern replacement for the shared Google Sheet tracker).
 - **Message boards** — every group has its own private message board, and admins can create community-wide boards that all registered users can read and post on.
 - **Email** — members can email their group-mates (individually or the whole group); admins can email an individual, a group, or all registered users. Email buttons open a pre-addressed draft in the sender's own mail app (recipients in BCC) — the system does not send mail itself.

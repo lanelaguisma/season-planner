@@ -1,4 +1,4 @@
-# My Plan+ Community
+# Season Planner Community
 
 A lightweight web app for running **12 Week Year** accountability communities, by [Logic2Design](https://www.logic2design.com).
 
@@ -12,7 +12,7 @@ People register, nominate the weekly **45-minute session times** they can attend
 - **Availability & preferred time** — tap a weekly grid in your local time zone; times are stored in UTC so cross-time-zone groups match correctly.
 - **Groups** — join an existing group (until it reaches its typical size of 4), create your own, or be randomly allocated with everyone who didn't choose. The next cycle can open for sign-up while the current one is still running.
 - **Admin panel** — create/edit cycles, open sign-up, run random allocation (favours preferred times), create groups, move members between groups, add meeting links, email individuals/groups/everyone, export registrant lists.
-- **Planning tools** — the full My Plan+ 12 Week Year tracker per member: goals, tactics, weekly check-in sliders and reflections, trend charts, PDF/CSV archive, JSON backup.
+- **Planning tools** — the full Season Planner 12 Week Year tracker per member: goals, tactics, weekly check-in sliders and reflections, trend charts, PDF/CSV archive, JSON backup.
 - **Team accountability** — saved check-ins feed a shared scoreboard: your group's member-by-week scores and answers, a combined team trend chart, and a leaderboard of every group's combined scores.
 - **Message boards** — a private board per group plus admin-created community boards, with unread tracking and sorting.
 
@@ -42,5 +42,7 @@ One static HTML file (`index.html`) — no build step, no framework — backed b
 4. Create a cycle, open sign-up, and share the link.
 
 ## Background
+
+Season Planner is based on My Plan+ by [Logic2Design](https://www.logic2design.com).
 
 Based on *The 12 Week Year* by Brian P. Moran and Michael Lennington. The Learn tab inside the app summarises the method.
