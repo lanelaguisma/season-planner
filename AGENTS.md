@@ -2,7 +2,7 @@
 
 ### Issue tracker
 
-GitHub Issues on the fork `lanelaguisma/my-plan-plus` (not upstream logic2design). See `docs/agents/issue-tracker.md`.
+GitHub Issues on the fork `lanelaguisma/season-planner` (not upstream logic2design). See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 

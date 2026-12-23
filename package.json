@@ -1,5 +1,5 @@
 {
-  "name": "my-plan-plus",
+  "name": "season-planner",
   "private": true,
   "type": "module",
   "description": "Dev-only tooling: the app itself is a static index.html with no build step.",
