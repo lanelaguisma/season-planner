@@ -4,7 +4,10 @@ A lightweight web app for running **12 Week Year** accountability communities, b
 
 People register, nominate the weekly **45-minute session times** they can attend (with one preferred time ★), then **join, create, or get randomly allocated into** an accountability group that shares a suitable time — across time zones. Once in a group, each member runs their own 12-week plan: goals & tactics, weekly check-ins against the five WAM questions, reports, and exports.
 
-![My Plan+](MyPlan+.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="logo-dark.svg">
+  <img src="logo.svg" alt="Goal Hackers" width="320">
+</picture>
 
 ## Features
 
@@ -34,7 +37,7 @@ One static HTML file (`index.html`) — no build step, no framework — backed b
 ## Quick start
 
 1. Follow `SETUP.md` to create your Supabase backend.
-2. Serve `index.html` and `MyPlan+.png` from any static host (GitHub Pages works).
+2. Serve `index.html` from any static host (GitHub Pages works).
 3. Register in the app, then make yourself admin:
    ```sql
    update public.profiles set is_admin = true where email = 'you@example.com';

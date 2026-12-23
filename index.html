@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>Season Planner</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22 role=%22img%22 aria-label=%22Goal Hackers %E2%80%94 Precision%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23181a18%22/%3E%3Cpolygon points=%2216.000,6.500 17.691,4.120 21.448,5.308 21.463,8.228 22.718,9.282 25.596,8.795 27.413,12.292 25.359,14.367 25.500,16.000 27.880,17.691 26.692,21.448 23.772,21.463 22.718,22.718 23.205,25.596 19.708,27.413 17.633,25.359 16.000,25.500 14.309,27.880 10.552,26.692 10.537,23.772 9.282,22.718 6.404,23.205 4.587,19.708 6.641,17.633 6.500,16.000 4.120,14.309 5.308,10.552 8.228,10.537 9.282,9.282 8.795,6.404 12.292,4.587 14.367,6.641%22 fill=%22%23f7f6f2%22 stroke=%22none%22 stroke-width=%220%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M13 9h6v2h-1v4l3.4 6.3Q22.3 23 20.4 23h-8.8q-1.9 0-1-1.7L14 15v-4h-1Z%22 fill=%22%23181a18%22 /%3E%3C/svg%3E">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <style>
@@ -86,7 +87,11 @@ body {
   text-transform: uppercase; letter-spacing: 0.16em; text-decoration: none;
 }
 a.eyebrow:hover { color: var(--text-secondary); }
-.page-head .eyebrow { margin-bottom: 10px; }
+.brand { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.gh-logo { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; flex-shrink: 0; }
+.gh-logo svg { width: 28px; height: 28px; display: block; }
+.gh-logo-full { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 28px; }
+.gh-logo-full svg { width: 36px; height: 36px; }
 
 /* ========== NAV ========== */
 .nav {
@@ -462,6 +467,9 @@ input[type="checkbox"] { accent-color: var(--ink); }
 </head>
 <body>
 
+<!-- ========== GOAL HACKERS MARK (from goalhackers.club; the gear follows the text colour) ========== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="gh-mark" viewBox="4 4 24 24"><defs><mask id="gh-gear-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32"><rect width="32" height="32" fill="#fff"/><path transform="translate(16 16) scale(.84) translate(-16 -16)" d="M13 9h6v2h-1v4l3.4 6.3Q22.3 23 20.4 23h-8.8q-1.9 0-1-1.7L14 15v-4h-1Z" fill="#000"/></mask><clipPath id="gh-flask-clip"><path d="M13 9h6v2h-1v4l3.4 6.3Q22.3 23 20.4 23h-8.8q-1.9 0-1-1.7L14 15v-4h-1Z"/></clipPath></defs><g mask="url(#gh-gear-mask)"><polygon transform="rotate(8 16 16)" points="13.20662,6.91997 14.21593,4.13336 17.78407,4.13336 18.79338,6.91997 20.44533,7.60423 23.12945,6.34749 25.65251,8.87055 24.39577,11.55467 25.08003,13.20662 27.86664,14.21593 27.86664,17.78407 25.08003,18.79338 24.39577,20.44533 25.65251,23.12945 23.12945,25.65251 20.44533,24.39577 18.79338,25.08003 17.78407,27.86664 14.21593,27.86664 13.20662,25.08003 11.55467,24.39577 8.87055,25.65251 6.34749,23.12945 7.60423,20.44533 6.91997,18.79338 4.13336,17.78407 4.13336,14.21593 6.91997,13.20662 7.60423,11.55467 6.34749,8.87055 8.87055,6.34749 11.55467,7.60423" fill="currentColor"/></g><g transform="translate(16 16) scale(.84) translate(-16 -16)" clip-path="url(#gh-flask-clip)"><path d="M-16 17.4q2-1.4 4 0t4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 V30H-16z" fill="#FF573E" opacity=".38"/><circle cx="13.6" cy="20.6" r="1.5" fill="#FF573E"/><circle cx="16.6" cy="21" r="1.2" fill="#FFB340"/><circle cx="18.8" cy="20.3" r="1" fill="#4055FF"/></g></symbol></svg>
+
 <!-- ========== COMMUNITY: AUTH OVERLAY & SYNC DOT ========== -->
 <div class="auth-wrap" id="auth-wrap">
   <div class="auth-card" id="auth-card"></div>
@@ -479,7 +487,7 @@ input[type="checkbox"] { accent-color: var(--ink); }
 <div id="screen-dashboard" class="screen active">
   <div class="app-container fade-in">
     <div class="page-head" hidden>
-      <a class="eyebrow" href="https://www.logic2design.com" target="_blank" title="Based on My Plan+ by Logic2Design">Season Planner</a>
+      <div class="brand"><a class="gh-logo" href="https://goalhackers.club/" target="_blank" rel="noopener" aria-label="Goal Hackers"><svg aria-hidden="true"><use href="#gh-mark"/></svg></a><a class="eyebrow" href="https://www.logic2design.com" target="_blank" title="Based on My Plan+ by Logic2Design">Season Planner</a></div>
       <h1>Dashboard</h1>
       <div class="subtitle" style="margin:0" id="dash-subtitle">Your 12 Week Year at a glance</div>
     </div>
@@ -491,7 +499,7 @@ input[type="checkbox"] { accent-color: var(--ink); }
 <div id="screen-goals" class="screen">
   <div class="app-container fade-in">
     <div class="page-head">
-      <a class="eyebrow" href="https://www.logic2design.com" target="_blank" title="Based on My Plan+ by Logic2Design">Season Planner</a>
+      <div class="brand"><a class="gh-logo" href="https://goalhackers.club/" target="_blank" rel="noopener" aria-label="Goal Hackers"><svg aria-hidden="true"><use href="#gh-mark"/></svg></a><a class="eyebrow" href="https://www.logic2design.com" target="_blank" title="Based on My Plan+ by Logic2Design">Season Planner</a></div>
       <h1>Goals & Tactics</h1>
       <div class="subtitle" style="margin:0">Define what you will achieve</div>
     </div>
@@ -503,7 +511,7 @@ input[type="checkbox"] { accent-color: var(--ink); }
 <div id="screen-checkin" class="screen">
   <div class="app-container fade-in">
     <div class="page-head">
-      <a class="eyebrow" href="https://www.logic2design.com" target="_blank" title="Based on My Plan+ by Logic2Design">Season Planner</a>
+      <div class="brand"><a class="gh-logo" href="https://goalhackers.club/" target="_blank" rel="noopener" aria-label="Goal Hackers"><svg aria-hidden="true"><use href="#gh-mark"/></svg></a><a class="eyebrow" href="https://www.logic2design.com" target="_blank" title="Based on My Plan+ by Logic2Design">Season Planner</a></div>
       <h1>Weekly Check-in</h1>
       <div class="subtitle" style="margin:0" id="checkin-subtitle">Track your weekly execution</div>
     </div>
@@ -515,7 +523,7 @@ input[type="checkbox"] { accent-color: var(--ink); }
 <div id="screen-reports" class="screen">
   <div class="app-container fade-in">
     <div class="page-head">
-      <a class="eyebrow" href="https://www.logic2design.com" target="_blank" title="Based on My Plan+ by Logic2Design">Season Planner</a>
+      <div class="brand"><a class="gh-logo" href="https://goalhackers.club/" target="_blank" rel="noopener" aria-label="Goal Hackers"><svg aria-hidden="true"><use href="#gh-mark"/></svg></a><a class="eyebrow" href="https://www.logic2design.com" target="_blank" title="Based on My Plan+ by Logic2Design">Season Planner</a></div>
       <h1>Reports</h1>
       <div class="subtitle" style="margin:0">Analyse your progress</div>
     </div>
@@ -527,7 +535,7 @@ input[type="checkbox"] { accent-color: var(--ink); }
 <div id="screen-learn" class="screen">
   <div class="app-container fade-in">
     <div class="page-head">
-      <a class="eyebrow" href="https://www.logic2design.com" target="_blank" title="Based on My Plan+ by Logic2Design">Season Planner</a>
+      <div class="brand"><a class="gh-logo" href="https://goalhackers.club/" target="_blank" rel="noopener" aria-label="Goal Hackers"><svg aria-hidden="true"><use href="#gh-mark"/></svg></a><a class="eyebrow" href="https://www.logic2design.com" target="_blank" title="Based on My Plan+ by Logic2Design">Season Planner</a></div>
       <h1>The 12 Week Year</h1>
       <p class="subtitle" style="margin:0">Execution over intention</p>
     </div>
@@ -671,7 +679,7 @@ input[type="checkbox"] { accent-color: var(--ink); }
 <div id="screen-settings" class="screen">
   <div class="app-container fade-in">
     <div class="page-head">
-      <a class="eyebrow" href="https://www.logic2design.com" target="_blank" title="Based on My Plan+ by Logic2Design">Season Planner</a>
+      <div class="brand"><a class="gh-logo" href="https://goalhackers.club/" target="_blank" rel="noopener" aria-label="Goal Hackers"><svg aria-hidden="true"><use href="#gh-mark"/></svg></a><a class="eyebrow" href="https://www.logic2design.com" target="_blank" title="Based on My Plan+ by Logic2Design">Season Planner</a></div>
       <h1>Settings</h1>
       <div class="subtitle" style="margin:0">Configure your season</div>
     </div>
@@ -683,7 +691,7 @@ input[type="checkbox"] { accent-color: var(--ink); }
 <div id="screen-group" class="screen">
   <div class="app-container fade-in">
     <div class="page-head">
-      <a class="eyebrow" href="https://www.logic2design.com" target="_blank" title="Based on My Plan+ by Logic2Design">Season Planner</a>
+      <div class="brand"><a class="gh-logo" href="https://goalhackers.club/" target="_blank" rel="noopener" aria-label="Goal Hackers"><svg aria-hidden="true"><use href="#gh-mark"/></svg></a><a class="eyebrow" href="https://www.logic2design.com" target="_blank" title="Based on My Plan+ by Logic2Design">Season Planner</a></div>
       <h1>My Group</h1>
       <div class="subtitle" style="margin:0">Availability &amp; group allocation</div>
     </div>
@@ -695,7 +703,7 @@ input[type="checkbox"] { accent-color: var(--ink); }
 <div id="screen-admin" class="screen">
   <div class="app-container fade-in">
     <div class="page-head">
-      <a class="eyebrow" href="https://www.logic2design.com" target="_blank" title="Based on My Plan+ by Logic2Design">Season Planner</a>
+      <div class="brand"><a class="gh-logo" href="https://goalhackers.club/" target="_blank" rel="noopener" aria-label="Goal Hackers"><svg aria-hidden="true"><use href="#gh-mark"/></svg></a><a class="eyebrow" href="https://www.logic2design.com" target="_blank" title="Based on My Plan+ by Logic2Design">Season Planner</a></div>
       <h1>Club Manager</h1>
       <div class="subtitle" style="margin:0">Seasons, registrations &amp; group allocation</div>
     </div>
@@ -707,7 +715,7 @@ input[type="checkbox"] { accent-color: var(--ink); }
 <div id="screen-roster" class="screen">
   <div class="app-container fade-in">
     <div class="page-head">
-      <a class="eyebrow" href="https://www.logic2design.com" target="_blank" title="Based on My Plan+ by Logic2Design">Season Planner</a>
+      <div class="brand"><a class="gh-logo" href="https://goalhackers.club/" target="_blank" rel="noopener" aria-label="Goal Hackers"><svg aria-hidden="true"><use href="#gh-mark"/></svg></a><a class="eyebrow" href="https://www.logic2design.com" target="_blank" title="Based on My Plan+ by Logic2Design">Season Planner</a></div>
       <h1>Group Roster</h1>
       <div class="subtitle" style="margin:0">How your group is doing, at a glance</div>
     </div>
@@ -719,7 +727,7 @@ input[type="checkbox"] { accent-color: var(--ink); }
 <div id="screen-club" class="screen">
   <div class="app-container fade-in">
     <div class="page-head">
-      <a class="eyebrow" href="https://www.logic2design.com" target="_blank" title="Based on My Plan+ by Logic2Design">Season Planner</a>
+      <div class="brand"><a class="gh-logo" href="https://goalhackers.club/" target="_blank" rel="noopener" aria-label="Goal Hackers"><svg aria-hidden="true"><use href="#gh-mark"/></svg></a><a class="eyebrow" href="https://www.logic2design.com" target="_blank" title="Based on My Plan+ by Logic2Design">Season Planner</a></div>
       <h1>Club Roster</h1>
       <div class="subtitle" style="margin:0">Everyone in the club and where they stand</div>
     </div>
@@ -731,7 +739,7 @@ input[type="checkbox"] { accent-color: var(--ink); }
 <div id="screen-team" class="screen">
   <div class="app-container fade-in">
     <div class="page-head">
-      <a class="eyebrow" href="https://www.logic2design.com" target="_blank" title="Based on My Plan+ by Logic2Design">Season Planner</a>
+      <div class="brand"><a class="gh-logo" href="https://goalhackers.club/" target="_blank" rel="noopener" aria-label="Goal Hackers"><svg aria-hidden="true"><use href="#gh-mark"/></svg></a><a class="eyebrow" href="https://www.logic2design.com" target="_blank" title="Based on My Plan+ by Logic2Design">Season Planner</a></div>
       <h1>Team</h1>
       <div class="subtitle" style="margin:0">Group accountability &amp; scoreboard</div>
     </div>
@@ -743,7 +751,7 @@ input[type="checkbox"] { accent-color: var(--ink); }
 <div id="screen-boards" class="screen">
   <div class="app-container fade-in">
     <div class="page-head">
-      <a class="eyebrow" href="https://www.logic2design.com" target="_blank" title="Based on My Plan+ by Logic2Design">Season Planner</a>
+      <div class="brand"><a class="gh-logo" href="https://goalhackers.club/" target="_blank" rel="noopener" aria-label="Goal Hackers"><svg aria-hidden="true"><use href="#gh-mark"/></svg></a><a class="eyebrow" href="https://www.logic2design.com" target="_blank" title="Based on My Plan+ by Logic2Design">Season Planner</a></div>
       <h1>Message Boards</h1>
       <div class="subtitle" style="margin:0">Your group &amp; the community</div>
     </div>
@@ -999,6 +1007,7 @@ function showConfigMissing() {
 
 function authHeader() {
   return `<div class="page-head">
+    <a class="gh-logo gh-logo-full" href="https://goalhackers.club/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gh-mark"/></svg>Goal Hackers</a>
     <h1>Season Planner</h1><div class="subtitle" style="margin:0">Your 12 Week Year, together</div>
   </div>`;
 }
@@ -3953,7 +3962,7 @@ function renderDashboard() {
 
   const meta = [esc(cycle.name || '12 Week Season'), dateRange].filter(Boolean).join(' &middot; ');
   let html = `
-    <div class="eyebrow">This season&rsquo;s planning</div>
+    <div class="brand"><a class="gh-logo" href="https://goalhackers.club/" target="_blank" rel="noopener" aria-label="Goal Hackers"><svg aria-hidden="true"><use href="#gh-mark"/></svg></a><span class="eyebrow">This season&rsquo;s planning</span></div>
     <h1 class="dash-week">${weekLabel}</h1>
     <div class="dash-meta">${meta}</div>
     ${nextWamCardHtml()}`;
