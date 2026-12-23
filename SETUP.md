@@ -48,7 +48,7 @@ The anon key is designed to be public — what each signed-in user can see and c
 
 ## 4. Host the app
 
-Upload **`myPlanPlus-community.html`** and **`MyPlan+.png`** to any static web host:
+Upload **`index.html`** to any static web host:
 
 - your existing logic2design.com hosting, or
 - Netlify Drop (drag-and-drop, free): https://app.netlify.com/drop, or
